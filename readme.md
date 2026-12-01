@@ -52,10 +52,17 @@ All values below report 2D horizontal drift error in meters during GPS-denied op
 *   **Improvement vs. Legacy Baseline:** On the 9,022-frame Dataset 1 flight, the original optical-flow implementation drifted to **199.16 m** mean error due to uncompensated bank angle during turns. Model 11 reduced this to **38.69 m** while keeping 100% detection parity on Task 1 (502/502 identical objects in 40-frame 4K regression checks).
 *   **Extended Stress-Test Note:** When extended to full-length stress sequences including low-texture over-water coastal flight and 360-degree steep-climb pirouettes (26,188 total frames / 20,796 GPS-denied frames across 5 flights), weighted mean 2D drift remains **51.87 m** compared to **104.38 m** for Model 10 (50.3% reduction), running at **12–18 FPS** (< 80 ms per frame, within a 250 ms real-time edge budget).
 
-### 2D SLAM Trajectory Map (4K UHD Flight)
-Full 10,416-frame 4K trajectory comparison showing Ground Truth versus `HybridVisualSLAM` (Model 11) through the GPS cutout handoff at frame 2,292 and over 8,100+ continuous GPS-denied frames, finishing with a 7.93 m endpoint error (stride-6 evaluation):
+### 2D SLAM Trajectory Maps
 
-![2D Visual SLAM Trajectory vs Ground Truth](docs/assets/slam_trajectory_4k.png)
+**1. 4K UHD Wide-Area Flight (10,416 Frames)**
+Full trajectory comparison showing Ground Truth versus `HybridVisualSLAM` (Model 11) through the GPS cutout handoff at frame 2,292 and over 8,100+ continuous GPS-denied frames, finishing with a 7.93 m endpoint error (stride-6 evaluation):
+
+![2D Visual SLAM Trajectory - 4K UHD Flight](docs/assets/slam_trajectory_4k.png)
+
+**2. Banked-Turn Urban Flight (720p, 9,022 Frames)**
+Long-duration curved flight with sweeping turns and return loops across >600 m of range (7,015 continuous GPS-denied frames, stride-5 evaluation), demonstrating coordinated banking compensation compared against the legacy optical-flow baseline (199.16 m mean drift):
+
+![2D Visual SLAM Trajectory - Banked-Turn Urban Flight](docs/assets/slam_trajectory_curved.png)
 
 ### 2. Comparison Against Classical Epipolar and PnP SLAM Baselines
 
